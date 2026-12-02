@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Weather</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="day-clear">
+    <div id="weather-anim-container"></div>
+    <div id="flash" class="flash"></div>
+
+    <div class="app">
+        <div id="sky-element" class="celestial"></div>
+        <div id="stars" class="stars"></div>
+
+        <nav class="navbar glass-panel">
+            <div class="logo">Aura</div>
+            
+            <div class="nav-controls">
+                <div class="unit-toggle">
+                    <span class="unit-label" id="label-c">°C</span>
+                    <label class="switch">
+                        <input type="checkbox" id="unitToggle" onchange="toggleUnits()">
+                        <span class="slider glossy"></span>
+                    </label>
+                    <span class="unit-label" id="label-f" style="opacity: 0.5;">°F</span>
+                </div>
+                
+                <div class="search-box">
+                    <input type="text" id="city" placeholder="Search city..." onkeypress="if(event.key === 'Enter') getWeather()">
+                </div>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <div class="main-panel">
+                <div class="main-display">
+                    <h1 id="cityName">Enter City</h1>
+                    <h2 id="temp">--°</h2>
+                    <p id="desc">Condition</p>
+                </div>
+                
+                <div class="glass-panel hourly-container">
+                    <p id="hourly-summary" class="summary-text">Search a city to see the forecast.</p>
+                    <div class="hourly-scroll" id="hourly-list"></div>
+                </div>
+            </div>
+
+            <div class="side-panel">
+                <div class="glass-panel extra">
+                    <div class="detail-item">
+                        <span>HUMIDITY</span>
+                        <span id="humidity">--%</span>
+                    </div>
+                    <div class="detail-item">
+                        <span>WIND</span>
+                        <span id="wind">-- km/h</span>
+                    </div>
+                </div>
+
+                <div class="glass-panel forecast-container">
+                    <p class="panel-title">5-DAY FORECAST</p>
+                    <div id="forecast-list" class="forecast-list"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
